@@ -64,6 +64,8 @@ button.option:active { border-color: #1d1d1b; background: #f0efec; }
 .example-steps { margin: 12px 0 0; padding-left: 22px; text-align: left; }
 .example-steps li { margin: 2px 0; }
 .box.done { text-align: center; border-color: #1b6b3a; background: #eef6f0; }
+.box.code { text-align: center; }
+.box.code b { font-size: 1.6em; letter-spacing: 0.12em; font-family: ui-monospace, Menlo, Consolas, monospace; }
 
 /* Testmodus: Platz für den roten Balken */
 body.testmode .jspsych-content-wrapper { padding-top: 44px; box-sizing: border-box; }

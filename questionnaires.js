@@ -12,15 +12,15 @@ const QUESTIONNAIRES = [
     // © New York University and the President and Fellows of Harvard College; Adler & Kessler. Frei nutzbar mit Quellenangabe,
     // Änderungen außer der elektronischen Umsetzung nicht erlaubt. Seit 02.12.2026 statt der 18-Fragen-Checkliste (Entscheidung Patrick).
     // Wortlaut der deutschen Screener-Fassung, NICHT Teil A der 18-Fragen-Fassung (die beiden Übersetzungen unterscheiden sich).
-    // Text aus der Textfassung der PDF übernommen. Antwortstufen aus der Textfassung nicht lesbar, daher VORLÄUFIG
-    // wie in der 18-Fragen-Fassung: wording_verified bleibt false, bis die PDF selbst geprüft ist.
+    // Am 02.12.2026 an der PDF (von Patrick hochgeladen) geprüft: Fragen wörtlich, Antwortstufen Niemals, Selten, Manchmal, Oft, Sehr oft,
+    // dunkle Kästchen bei Fragen 1-3 ab Manchmal, bei 4-6 ab Oft, „Mindestens vier (4) Häkchen“.
     // Anleitung: Satz des Formulars ohne „Markieren Sie das Kästchen“ und ohne Abgabe beim Arzt (passt online nicht).
     // Auswertung: Summe 0 bis 24 (asrs_gesamt) und Screening wie im Formular (auswertung.R, ASRS_SCREENING).
     id: "asrs",
     title: "Fragebogen 1",
-    wording_verified: false,
+    wording_verified: true,
     instruction: "Bitte beantworten Sie die nachstehenden Fragen. Wählen Sie jeweils die Antwort, die am besten beschreibt, wie Sie sich in den letzten 6 Monaten gefühlt und sich benommen haben.",
-    labels: ["Nie", "Selten", "Manchmal", "Oft", "Sehr oft"],
+    labels: ["Niemals", "Selten", "Manchmal", "Oft", "Sehr oft"],
     items_per_page: 6,
     items: [
       { id: "asrs_01", text: "Wie oft haben Sie Probleme, die letzten Feinheiten einer Arbeit zum Abschluss zu bringen, nachdem Sie die wesentlichen Punkte erledigt haben?" },

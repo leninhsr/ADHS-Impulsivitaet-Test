@@ -151,6 +151,29 @@
     return lines.join("\r\n") + "\r\n";
   }
 
+  // Teilnahmecode für Versuchspersonenstunden: 7 Zufallszeichen + 1 Prüfzeichen, Anzeige XXXX-XXXX.
+  // Wird nicht gespeichert. Gleiche Rechnung in auswertung/werkzeug/core.js (teilnahmecodePruefen).
+  const CODE_ZEICHEN = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let creditCodeValue = null;
+  function creditCode() {
+    if (creditCodeValue) return creditCodeValue;
+    const z = [];
+    const zufall = new Uint32Array(7);
+    window.crypto.getRandomValues(zufall);
+    for (let i = 0; i < 7; i++) z.push(zufall[i] % 32);
+    const pruef = (z.reduce((s, v, i) => s + (3 * i + 1) * v, 0) + 11) % 32;
+    const t = z.concat([pruef]).map((v) => CODE_ZEICHEN[v]).join("");
+    creditCodeValue = t.slice(0, 4) + "-" + t.slice(4);
+    return creditCodeValue;
+  }
+
+  // Schaltfläche „Teilnahmecode anzeigen“ auf der Abschlussseite. Ob sie geklickt wird, wird nicht gespeichert.
+  window.__showCreditCode = function () {
+    document.getElementById("credit-code").textContent = creditCode();
+    document.getElementById("credit-area").hidden = false;
+    document.getElementById("credit-show").remove();
+  };
+
   function escapeHtml(t) {
     return String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   }
@@ -721,7 +744,10 @@
       const credit = SONA_BACK
         ? "<h2>" + C.CREDIT_TITLE + "</h2>" + C.CREDIT_TEXT_SONA.map((t) => "<p>" + t + "</p>").join("") +
           '<p><a class="jspsych-btn sona-back" id="sona-back" href="' + SONA_BACK + '">' + C.CREDIT_BUTTON_SONA + "</a></p>"
-        : (C.CREDIT_TEXT.length > 0 ? "<h2>" + C.CREDIT_TITLE + "</h2>" + C.CREDIT_TEXT.map((t) => "<p>" + t + "</p>").join("") : "");
+        : (C.CREDIT_TEXT.length > 0 ? "<h2>" + C.CREDIT_TITLE + "</h2>" + C.CREDIT_TEXT.map((t) => (t === "{CODE}"
+          ? '<div class="box code"><button type="button" class="jspsych-btn" id="credit-show" onclick="window.__showCreditCode()">Teilnahmecode anzeigen</button>' +
+            '<div id="credit-area" hidden><span class="hint">Ihr Teilnahmecode</span><br><b id="credit-code"></b></div></div>'
+          : "<p>" + t + "</p>")).join("") : "");
       const done = credit +
         "<h2>Kontakt</h2><p>Bei Fragen zur Studie können Sie sich gerne an die Studienleitung wenden:</p>" +
         "<p>" + C.CONTACT_NAME + "<br>" + C.CONTACT_ORG + "<br>E-Mail: " + C.CONTACT_EMAIL + "</p>" +

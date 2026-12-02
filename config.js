@@ -1,6 +1,6 @@
 // Einstellungen der Studie. Alles, was sich ohne Programmierkenntnisse ändern lässt, steht hier.
 const CONFIG = {
-  APP_VERSION: "0.7.0",
+  APP_VERSION: "0.7.1",
 
   // DataPipe-Experiment-ID (pipe.jspsych.org, Speicherort Zenodo). Leer = Testmodus:
   // Daten werden nicht hochgeladen, sondern am Ende zum Download angeboten.
@@ -13,7 +13,7 @@ const CONFIG = {
 
   // Dauerangaben. VORLÄUFIG: nach dem Probelauf mit echten Personen anpassen.
   // DURATION_TOTAL: Startseite und Teilnahmeinformation. DURATION_QUESTIONNAIRES: Einleitung der Fragebögen. DURATION_TASK wird derzeit nicht angezeigt.
-  DURATION_TOTAL: "etwa 30 Minuten",
+  DURATION_TOTAL: "20–30 Minuten", // Patrick, 02.12.2026
   DURATION_TASK: "etwa 20 Minuten",
   DURATION_QUESTIONNAIRES: "etwa 5 bis 10 Minuten",
 
@@ -92,10 +92,15 @@ const CONFIG = {
 
   // Abschnitt „Versuchspersonenstunden“ auf der Abschlussseite, ein Eintrag pro Absatz. Leere Liste [] = kein Abschnitt.
   // Wortlaut von Leni (19.11.2026). VORLÄUFIG, bis das Verfahren mit Sona feststeht.
-  CREDIT_TITLE: "Versuchspersonenstunden (MSB)",
+  CREDIT_TITLE: "Nur für Studierende der MSB: Versuchspersonenstunden",
+  // Seit 02.12.2026 (Patrick, nach SONA-Anleitung der MSB): Teilnahmecode statt Screenshot.
+  // {CODE} = Kasten mit Schaltfläche; der Teilnahmecode erscheint erst auf Klick (nur wer Stunden möchte, ruft ihn ab). Der Code entsteht im Browser, wird NICHT in der Datendatei gespeichert
+  // und lässt sich mit zusammenfuehren.html auf Echtheit prüfen (Prüfzeichen; ein ausgedachter Code fällt mit 31 zu 32 auf).
   CREDIT_TEXT: [
-    "Studierende der Medical School Berlin, die für ihre Teilnahme Versuchspersonenstunden erhalten möchten, senden bitte einen Screenshot dieser Abschlussseite sowie ihren fünfstelligen SONA-Code an die unten angegebene E-Mail-Adresse. Den Code finden Sie unter „Benutzerdaten“ in Ihrem SONA-Konto.",
-    "Die Zuordnung der Versuchspersonenstunden erfolgt ausschließlich über den SONA-Code. Eine Verknüpfung Ihrer E-Mail-Adresse mit Ihren Studiendaten ist nicht möglich. Ihre Studiendaten bleiben somit anonym."
+    "Studierende der Medical School Berlin, die für ihre Teilnahme Versuchspersonenstunden erhalten möchten, senden bitte eine E-Mail an die unten angegebene Adresse mit dem folgenden Teilnahmecode, ihrem Namen und ihrem fünfstelligen SONA-Code. Den SONA-Code finden Sie unter „Benutzerdaten“ in Ihrem SONA-Konto. Über Namen und SONA-Code werden Ihnen die Versuchspersonenstunden in SONA gutgeschrieben.",
+    "{CODE}",
+    "Bitte notieren Sie sich den Teilnahmecode oder machen Sie ein Bildschirmfoto dieser Seite, bevor Sie sie schließen.",
+    "Der Teilnahmecode wird nicht zusammen mit Ihren Antworten gespeichert. Eine Verknüpfung Ihrer E-Mail-Adresse mit Ihren Studiendaten ist daher nicht möglich. Ihre Studiendaten bleiben somit anonym."
   ],
 
   // Automatische Verbuchung der Versuchspersonenstunden in SONA (SONA-Infoblatt der MSB, Abschnitt 3.3.4, zweiter Weg).
