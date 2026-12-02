@@ -6,7 +6,7 @@
 //   wo        In welchen Zeilen (Spalte „zeilenart“) die Spalte gefüllt ist
 //   bedeutung Erklärung
 //   werte     nur bei festen Antwortmöglichkeiten: deutscher Wert in der Datei -> interner Wert
-// Die 63 Fragebogen-Spalten (asrs_01 … upps_45) stehen nicht hier. Sie folgen am Ende der Datei.
+// Die 51 Fragebogen-Spalten (asrs_01 … asrs_06, upps_01 … upps_45) stehen nicht hier. Sie folgen am Ende der Datei.
 const COLUMNS = [
   { de: "teilnehmer_id", intern: "participant_id", wo: "alle", bedeutung: "Zufällige Kennung der Person, im Browser erzeugt. Kein Name, kein Bezug zur Person." },
   { de: "zeilenart", intern: "row_type", wo: "alle", bedeutung: "Wofür die Zeile steht: Gerät, Einwilligung, Angaben zur Person, Verständnisfrage, eine Wahl in der Aufgabe, eine Fragebogenseite, ADHS-Fragen, Abschlussfragen oder Zusammenfassung.",
@@ -78,6 +78,10 @@ const COLUMNS = [
   { de: "delay_aversion_index", intern: "delay_aversion_index", wo: "zusammenfassung", bedeutung: "Sofortwahlrate vermeidbar minus unvermeidbar. Nur zur Kontrolle." },
   { de: "catch_fehler", intern: "catch_errors", wo: "zusammenfassung", bedeutung: "Zahl der falsch beantworteten Catch Trials (von 10). Nur vorhanden, wenn Catch Trials eingeschaltet sind (USE_CATCH_TRIALS).", wenn: "USE_CATCH_TRIALS" },
   { de: "durchgaenge_verlassen", intern: "regular_trials_away", wo: "zusammenfassung", bedeutung: "Zahl der regulären Durchgänge, in denen die Seite verlassen wurde." },
+  { de: "zufall_teil", intern: "random_block", wo: "zusammenfassung", bedeutung: "Zufällig ausgewählter Durchgang am Ende der Aufgabe: Teil (1 oder 2). Nur zur Dokumentation, nicht in den Kennwerten.", wenn: "RANDOM_PICK" },
+  { de: "zufall_durchgang", intern: "random_trial", wo: "zusammenfassung", bedeutung: "Zufällig ausgewählter Durchgang: Nummer im Teil (1 bis 20).", wenn: "RANDOM_PICK" },
+  { de: "zufall_betrag", intern: "random_amount", wo: "zusammenfassung", bedeutung: "Zufällig ausgewählter Durchgang: gewählter Betrag in Euro.", wenn: "RANDOM_PICK" },
+  { de: "zufall_wartezeit", intern: "random_delay", wo: "zusammenfassung", bedeutung: "Zufällig ausgewählter Durchgang: gewählte Wartezeit (Sekunden im Experiment = angezeigte Wochen).", wenn: "RANDOM_PICK" },
   { de: "abgeschlossen_am", intern: "finished_at", wo: "zusammenfassung", bedeutung: "Datum des Abschlusses, ohne Uhrzeit." }
 ];
 

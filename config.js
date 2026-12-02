@@ -1,6 +1,6 @@
 // Einstellungen der Studie. Alles, was sich ohne Programmierkenntnisse ändern lässt, steht hier.
 const CONFIG = {
-  APP_VERSION: "0.6.8",
+  APP_VERSION: "0.7.0",
 
   // DataPipe-Experiment-ID (pipe.jspsych.org, Speicherort Zenodo). Leer = Testmodus:
   // Daten werden nicht hochgeladen, sondern am Ende zum Download angeboten.
@@ -125,6 +125,16 @@ const CONFIG = {
   // Reguläre Durchgänge: jede Kombination aus EARLY_AMOUNTS x LATE_DELAYS_S kommt pro Bedingung einmal vor.
   // Anzahl pro Bedingung = Anzahl EARLY_AMOUNTS x Anzahl LATE_DELAYS_S (hier 5 x 4 = 20).
   // Beispiel für 10 pro Bedingung: EARLY_AMOUNTS: [40, 50, 60, 70, 80] und LATE_DELAYS_S: [5, 15].
+  // Anzeige der Wartezeit (Stand 02.12.2026, Vorschlag Professor, Entscheidung Patrick):
+  //   "weeks"   = Optionen zeigen Wochen („100 € in 10 Wochen“); gewartet wird im Experiment 1 Sekunde pro Woche.
+  //   "seconds" = Optionen zeigen Sekunden („100 € nach 10 Sekunden“), wie bis Version 0.6.8.
+  // Die Datendatei speichert immer die Sekunden (Spalten …_wartezeit_s); bei "weeks" ist die Zahl gleich der Wochenzahl.
+  DELAY_UNIT: "weeks",
+
+  // Am Ende der Aufgabe einen regulären Durchgang zufällig auswählen und anzeigen (Vorschlag Professor, Entscheidung Patrick 02.12.2026).
+  // Die Instruktion kündigt das an: Die Wahl in diesem Durchgang „würde umgesetzt“. Das Geld bleibt fiktiv.
+  RANDOM_PICK: true,
+
   EARLY_DELAY_S: 1,
   EARLY_AMOUNTS: [40, 50, 60, 70, 80], // Euro, frühere Möglichkeit
   LATE_AMOUNT: 100,                    // Euro, spätere Möglichkeit

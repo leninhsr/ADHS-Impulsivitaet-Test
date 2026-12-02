@@ -353,6 +353,11 @@
   // ---------------------------------------------------------------- 5 Aufgabe
   // Beträge sind fiktive Euro. euro(60) -> "60 €", mit Tausenderpunkt und geschütztem Leerzeichen.
   const euro = (n) => Number(n).toLocaleString("de-DE") + "&nbsp;€";
+  // Wartezeit, wie sie auf den Schaltflächen steht: „in 10 Wochen“ (DELAY_UNIT "weeks") oder „nach 10 Sekunden“.
+  const WEEKS = C.DELAY_UNIT === "weeks";
+  const when = (n) => (WEEKS ? (n === 1 ? "in 1 Woche" : "in " + n + " Wochen") : (n === 1 ? "nach 1 Sekunde" : "nach " + n + " Sekunden"));
+  // Echte Wartezeit im Experiment, in Klammern bei Wochen: „1 Sekunde (für 1 Woche)“.
+  const realWait = (n) => (n === 1 ? "1 Sekunde" : n + " Sekunden") + (WEEKS ? " (für " + (n === 1 ? "1 Woche" : n + " Wochen") + ")" : "");
   // Schaubild: Was passiert nach der Wahl? Beispiel 60 € nach 1 s gegen 100 € nach 10 s.
   function demo(cond) {
     const seg = (cls, grow, text) => '<span class="seg ' + cls + '"' + (grow ? ' style="flex-grow:' + grow + '"' : "") + ">" + text + "</span>";
@@ -361,8 +366,8 @@
       (cond === "unavoidable" ? seg("wait", 9, "9&nbsp;s warten") + next : next + seg("gap", 9, ""));
     const late = seg("wait", 10, "10&nbsp;s warten") + seg("win", 0, "+" + euro(100)) + next;
     return '<div class="demo" aria-label="Schaubild zum Ablauf"><p class="demo-title">Beispiel</p>' +
-      '<p class="demo-label">Sie wählen <b>' + euro(60) + ' nach 1 Sekunde</b>:</p><div class="demo-track">' + early + "</div>" +
-      '<p class="demo-label">Sie wählen <b>' + euro(100) + ' nach 10 Sekunden</b>:</p><div class="demo-track">' + late + "</div></div>";
+      '<p class="demo-label">Sie wählen <b>' + euro(60) + " " + when(1) + "</b>" + (WEEKS ? " (1 Sekunde warten)" : "") + ':</p><div class="demo-track">' + early + "</div>" +
+      '<p class="demo-label">Sie wählen <b>' + euro(100) + " " + when(10) + "</b>" + (WEEKS ? " (10 Sekunden warten)" : "") + ':</p><div class="demo-track">' + late + "</div></div>";
   }
 
   const RULE = {
@@ -383,11 +388,11 @@
   const RULE_BOX = (cond) => (C.EXPLAIN_RULE ? '<div class="box">' + RULE_LONG[cond] + "</div>" : "");
 
   const seconds = (n) => (n === 1 ? "1 Sekunde" : n + " Sekunden");
-  const optionHtml = (o) => '<span class="pts">' + euro(o.amount) + '</span><span class="dly">nach ' + seconds(o.delay) + "</span>";
+  const optionHtml = (o) => '<span class="pts">' + euro(o.amount) + '</span><span class="dly">' + when(o.delay) + "</span>";
   const head = (label, cond) =>
     '<div class="task-head' + (RULE_LINE ? "" : " norule") + '"><span>' + label + "</span>" + (C.SHOW_RUNNING_TOTAL ? '<span class="score">Guthaben: ' + euro(score) + "</span>" : "") + "</div>" +
     (RULE_LINE ? '<p class="task-rule">' + RULE[cond] + "</p>" : "");
-  const GHOST = '<div class="ghost" aria-hidden="true"><div class="option"><span class="pts">' + euro(0) + '</span><span class="dly">nach 1 Sekunde</span></div></div>';
+  const GHOST = '<div class="ghost" aria-hidden="true"><div class="option"><span class="pts">' + euro(0) + '</span><span class="dly">' + when(1) + "</span></div></div>";
   const WAIT_HTML = '<div class="task-body"><div class="wait-text">Bitte warten</div>' +
     '<div class="dots"><span></span><span></span><span></span></div></div>' + GHOST;
 
@@ -518,7 +523,8 @@
       stimulus: "<h1>Die Übung ist vorbei</h1><p>Jetzt beginnt Teil " + blockNumber + " mit " + nRegularAndCatch +
         " Durchgängen. " + (C.SHOW_RUNNING_TOTAL ? "Das Guthaben startet bei " + euro(0) + "." : "Ihr Guthaben sehen Sie am Ende des Teils.") + "</p>" +
         (C.EXPLAIN_RULE ? '<div class="box"><p>' + RULE[cond] + "</p></div>" : "") +
-        "<p>Stellen Sie sich bitte vor, es ginge um echte Entscheidungen: um echtes Geld und echte Wartezeiten.</p>",
+        "<p>Stellen Sie sich bitte vor, es ginge um echte Entscheidungen: um echtes Geld und echte Wartezeiten." +
+        (C.RANDOM_PICK ? " Am Ende wird einer Ihrer Durchgänge zufällig ausgewählt und umgesetzt." : "") + "</p>",
       choices: ["Teil " + blockNumber + " starten"],
       on_finish: function () { score = 0; }
     });
@@ -559,18 +565,25 @@
       '<div class="left"><h1>So funktioniert die Aufgabe</h1>' +
       "<p>In jedem Durchgang wählen Sie zwischen zwei Geldbeträgen: einem kleineren, den Sie früher bekommen, " +
       "und einem größeren, auf den Sie länger warten.</p>" +
-      "<p>Die Wartezeit ist echt. Nach Ihrer Wahl warten Sie so lange, wie angegeben. Dann wird Ihnen der Betrag gutgeschrieben.</p>" +
+      (WEEKS
+        ? "<p>Die Wartezeiten sind in Wochen angegeben. Damit Sie das Warten auch hier spüren, warten Sie in der Aufgabe " +
+          "für jede Woche eine Sekunde. Wählen Sie zum Beispiel „" + euro(100) + " in 10 Wochen“, warten Sie 10 Sekunden. Dann wird Ihnen der Betrag gutgeschrieben.</p>"
+        : "<p>Die Wartezeit ist echt. Nach Ihrer Wahl warten Sie so lange, wie angegeben. Dann wird Ihnen der Betrag gutgeschrieben.</p>") +
+      (C.RANDOM_PICK
+        ? "<p>Am Ende der Aufgabe wird einer Ihrer Durchgänge zufällig ausgewählt. Stellen Sie sich vor, Ihre Wahl in diesem Durchgang " +
+          "würde tatsächlich umgesetzt: Sie bekämen den gewählten Betrag nach der gewählten Wartezeit. Jede Ihrer Entscheidungen kann also zählen.</p>"
+        : "") +
       "<p>Das Geld ist fiktiv und wird nicht ausgezahlt. Stellen Sie sich bitte trotzdem vor, es ginge um echte Entscheidungen, " +
       "und entscheiden Sie so, als hätte das Geld für Sie einen echten Wert.</p></div>",
       '<div class="left"><h1>Ein Beispiel</h1>' +
       "<p>So sieht ein Durchgang aus. In diesem Beispiel ist die linke Möglichkeit ausgewählt.</p>" +
       '<div class="example" aria-label="Beispielbild eines Durchgangs">' +
-      '<div class="example-row"><div class="option example-option chosen"><span class="pts">' + euro(60) + '</span><span class="dly">nach 1 Sekunde</span>' +
+      '<div class="example-row"><div class="option example-option chosen"><span class="pts">' + euro(60) + '</span><span class="dly">' + when(1) + "</span>" +
       '<span class="tap">ausgewählt</span></div>' +
-      '<div class="option example-option"><span class="pts">' + euro(100) + '</span><span class="dly">nach 10 Sekunden</span></div></div>' +
-      '<ol class="example-steps"><li>Sie tippen auf <b>' + euro(60) + ' nach 1 Sekunde</b>.</li><li>Sie warten 1 Sekunde.</li>' +
+      '<div class="option example-option"><span class="pts">' + euro(100) + '</span><span class="dly">' + when(10) + "</span></div></div>" +
+      '<ol class="example-steps"><li>Sie tippen auf <b>' + euro(60) + " " + when(1) + "</b>.</li><li>Sie warten " + realWait(1) + ".</li>" +
       "<li>Sie erhalten " + euro(60) + ".</li></ol></div>" +
-      "<p>Hätten Sie die rechte Möglichkeit gewählt, hätten Sie 10 Sekunden gewartet und " + euro(100) + " erhalten.</p>" +
+      "<p>Hätten Sie die rechte Möglichkeit gewählt, hätten Sie " + realWait(10) + " gewartet und " + euro(100) + " erhalten.</p>" +
       '<p class="hint">Das ist nur ein Bild. Gleich üben Sie selbst.</p></div>',
       '<div class="left"><h1>So funktioniert die Aufgabe</h1>' +
       "<p>Es gibt keine richtige oder falsche Wahl. Entscheiden Sie in jedem Durchgang so, wie es Ihnen in dem Moment lieber ist.</p>" +
@@ -586,6 +599,32 @@
     allow_keys: false
   });
   blockOrder.forEach(function (cond, i) { taskNodes.push(buildBlock(cond, i + 1)); });
+  // Zufällig ausgewählter Durchgang (nur reguläre Durchgänge beider Teile). Gespeichert in der Zusammenfassung (zufall_…).
+  let pick = null;
+  // Die Auswahl passiert in einem eigenen Schritt davor: jsPsych wertet den Seiteninhalt aus, bevor on_start läuft.
+  if (C.RANDOM_PICK) taskNodes.push({
+    type: jsPsychCallFunction,
+    func: function () {
+      const rows = jsPsych.data.get().filter({ row_type: "choice", trial_kind: "regular" }).values();
+      if (rows.length > 0) {
+        const r = rows[Math.floor(Math.random() * rows.length)];
+        const late = r.choice === "late";
+        pick = { block: r.block, trial: r.trial_in_block, amount: late ? r.late_points : r.early_points, delay: late ? r.late_delay_s : r.early_delay_s };
+      }
+    }
+  });
+  if (C.RANDOM_PICK) taskNodes.push({
+    type: BTN,
+    stimulus: function () {
+      if (!pick) return "<h1>Die Aufgabe ist geschafft</h1>";
+      return '<div class="left"><h1>Ihr zufällig ausgewählter Durchgang</h1>' +
+        "<p>Ausgewählt wurde <b>Teil " + pick.block + ", Durchgang " + pick.trial + "</b>.</p>" +
+        '<div class="box"><p>Ihre Wahl dort: <b>' + euro(pick.amount) + " " + when(pick.delay) + "</b></p></div>" +
+        "<p>Wäre das Geld echt, bekämen Sie diesen Betrag " + when(pick.delay) + ". Da das Geld fiktiv ist, wird nichts ausgezahlt.</p>" +
+        "<p>Damit ist die Entscheidungsaufgabe geschafft.</p></div>";
+    },
+    choices: ["Weiter"]
+  });
   taskNodes.push({
     timeline: [{ type: jsPsychFullscreen, fullscreen_mode: false }],
     conditional_function: () => !isMobile
@@ -652,6 +691,12 @@
         ? Math.round((d.early_rate_avoidable - d.early_rate_unavoidable) * 1000) / 1000 : null;
       d.catch_errors = catchRows.count() > 0 ? catchRows.count() - catchRows.select("catch_correct").sum() : null;
       d.regular_trials_away = regular.filterCustom((r) => r.away_count_trial > 0).count();
+      if (pick) {
+        d.random_block = pick.block;
+        d.random_trial = pick.trial;
+        d.random_amount = pick.amount;
+        d.random_delay = pick.delay;
+      }
       // Nur das Datum, keine Uhrzeit: So lässt sich ein Datensatz nicht über den Zeitpunkt einer E-Mail zuordnen.
       const now = new Date();
       d.finished_at = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");

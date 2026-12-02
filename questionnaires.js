@@ -8,36 +8,27 @@
 // mit dem Originalfragebogen übereinstimmt.
 const QUESTIONNAIRES = [
   {
-    // ASRS-v1.1 Symptomcheckliste, 18 Fragen, offizielle deutsche Fassung (Datei 18Q_German_final.pdf).
-    // © New York University und Ronald C. Kessler. Die Nutzung der 18 Fragen braucht eine Erlaubnis von NYU (siehe LIESMICH).
-    // Fragen wörtlich aus dem Formular. Anleitung angepasst: Das Formular spricht vom Ankreuzen von Kästchen
-    // „rechts auf der Seite“ und von der Abgabe bei der medizinischen Fachkraft; beides passt online nicht.
-    // Antwortstufen wie im Formular: Nie, Selten, Manchmal, Oft, Sehr oft (gespeichert als 0 bis 4).
+    // ASRS-v1.1 6-Question Screener (ASRS-V1.1 6QS), offizielle deutsche Fassung (6Q_German_final.pdf, NYU/Harvard).
+    // © New York University and the President and Fellows of Harvard College; Adler & Kessler. Frei nutzbar mit Quellenangabe,
+    // Änderungen außer der elektronischen Umsetzung nicht erlaubt. Seit 02.12.2026 statt der 18-Fragen-Checkliste (Entscheidung Patrick).
+    // Wortlaut der deutschen Screener-Fassung, NICHT Teil A der 18-Fragen-Fassung (die beiden Übersetzungen unterscheiden sich).
+    // Text aus der Textfassung der PDF übernommen. Antwortstufen aus der Textfassung nicht lesbar, daher VORLÄUFIG
+    // wie in der 18-Fragen-Fassung: wording_verified bleibt false, bis die PDF selbst geprüft ist.
+    // Anleitung: Satz des Formulars ohne „Markieren Sie das Kästchen“ und ohne Abgabe beim Arzt (passt online nicht).
+    // Auswertung: Summe 0 bis 24 (asrs_gesamt) und Screening wie im Formular (auswertung.R, ASRS_SCREENING).
     id: "asrs",
     title: "Fragebogen 1",
-    wording_verified: true,
-    instruction: "Bitte beantworten Sie die nachstehenden Fragen. Wählen Sie als Antwort auf jede Frage die Stufe, die am besten beschreibt, wie Sie sich in den letzten 6 Monaten gefühlt und verhalten haben.",
+    wording_verified: false,
+    instruction: "Bitte beantworten Sie die nachstehenden Fragen. Wählen Sie jeweils die Antwort, die am besten beschreibt, wie Sie sich in den letzten 6 Monaten gefühlt und sich benommen haben.",
     labels: ["Nie", "Selten", "Manchmal", "Oft", "Sehr oft"],
     items_per_page: 6,
     items: [
-      { id: "asrs_01", text: "Wie oft haben Sie Probleme, die letzten Details eines Projekts abzuschließen, nachdem die schwierigen Teile abgeschlossen sind?" },
-      { id: "asrs_02", text: "Wie oft haben Sie Schwierigkeiten, Dinge zu ordnen, wenn Sie eine Aufgabe haben, die Organisation erfordert?" },
-      { id: "asrs_03", text: "Wie oft haben Sie Probleme, sich an Termine oder Verpflichtungen zu erinnern?" },
-      { id: "asrs_04", text: "Wie oft vermeiden oder verschieben Sie es, eine Aufgabe zu beginnen, die viel Nachdenken erfordert?" },
-      { id: "asrs_05", text: "Wie oft sind Sie zappelig oder bewegen die Hände oder Füße, wenn Sie lange Zeit sitzen müssen?" },
-      { id: "asrs_06", text: "Wie oft fühlen Sie sich übermäßig aktiv und unter dem Zwang, Dinge zu tun, als ob Sie von einem Motor angetrieben wären?" },
-      { id: "asrs_07", text: "Wie oft machen Sie Flüchtigkeitsfehler, wenn Sie an einem langweiligen oder schwierigen Projekt arbeiten müssen?" },
-      { id: "asrs_08", text: "Wie oft haben Sie Schwierigkeiten, aufmerksam zu bleiben, wenn Sie langweilige oder sich wiederholende Arbeiten verrichten?" },
-      { id: "asrs_09", text: "Wie oft haben Sie Schwierigkeiten, sich auf das, was man Ihnen sagt, zu konzentrieren, selbst wenn man Sie direkt anspricht?" },
-      { id: "asrs_10", text: "Wie oft verlegen Sie Dinge zuhause oder bei der Arbeit bzw. haben Schwierigkeiten, sie zu finden?" },
-      { id: "asrs_11", text: "Wie oft lassen Sie sich durch Aktivitäten oder Geräusche in Ihrer Umgebung ablenken?" },
-      { id: "asrs_12", text: "Wie oft verlassen Sie Ihren Platz bei Besprechungen oder in anderen Situationen, wo von Ihnen erwartet wird, dass Sie sitzen bleiben?" },
-      { id: "asrs_13", text: "Wie oft sind Sie unruhig oder zappelig?" },
-      { id: "asrs_14", text: "Wie oft haben Sie Schwierigkeiten, abzuschalten und sich zu entspannen, wenn Sie Zeit für sich haben?" },
-      { id: "asrs_15", text: "Wie oft passiert es Ihnen, dass Sie in geselligen Situationen zu viel reden?" },
-      { id: "asrs_16", text: "Wie oft kommt es in einer Unterhaltung vor, dass Sie die Sätze Ihrer Gesprächspartner beenden, bevor diese sie selbst beenden können?" },
-      { id: "asrs_17", text: "Wie oft haben Sie Schwierigkeiten zu warten, bis Sie an der Reihe sind?" },
-      { id: "asrs_18", text: "Wie häufig unterbrechen Sie andere Leute, wenn diese arbeiten oder mit anderen Dingen beschäftigt sind?" }
+      { id: "asrs_01", text: "Wie oft haben Sie Probleme, die letzten Feinheiten einer Arbeit zum Abschluss zu bringen, nachdem Sie die wesentlichen Punkte erledigt haben?" },
+      { id: "asrs_02", text: "Wie oft fällt es Ihnen schwer, Dinge in die Reihe zu bekommen, wenn Sie an einer Aufgabe arbeiten, bei der Organisation gefragt ist?" },
+      { id: "asrs_03", text: "Wie oft haben Sie Probleme, sich an Termine oder Verabredungen zu erinnern?" },
+      { id: "asrs_04", text: "Wie oft vermeiden Sie oder verzögern Sie, die Aufgabe zu beginnen, wenn Sie vor einer Aufgabe stehen, bei der sehr viel Denkvermögen gefragt ist?" },
+      { id: "asrs_05", text: "Wie oft sind Ihre Hände bzw. Füße bei langem Sitzen in Bewegung?" },
+      { id: "asrs_06", text: "Wie oft fühlen Sie sich übermäßig aktiv und verspüren den Drang Dinge zu tun, als ob Sie von einem Motor angetrieben würden?" }
     ]
   },
   {
