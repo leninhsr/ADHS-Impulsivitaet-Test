@@ -1,6 +1,6 @@
 // Einstellungen der Studie. Alles, was sich ohne Programmierkenntnisse ändern lässt, steht hier.
 const CONFIG = {
-  APP_VERSION: "0.7.2",
+  APP_VERSION: "0.7.3",
 
   // DataPipe-Experiment-ID (pipe.jspsych.org, Speicherort Zenodo). Leer = Testmodus:
   // Daten werden nicht hochgeladen, sondern am Ende zum Download angeboten.
@@ -94,13 +94,15 @@ const CONFIG = {
   // Wortlaut von Leni (19.11.2026). VORLÄUFIG, bis das Verfahren mit Sona feststeht.
   CREDIT_TITLE: "Nur für Studierende der MSB: Versuchspersonenstunden",
   // Seit 02.12.2026 (Patrick, nach SONA-Anleitung der MSB): Teilnahmecode statt Screenshot.
+  // 04.12.2026 (E-Mail an Patrick): SONA-Code muss wieder in die E-Mail; Hinweis, dass die E-Mail die Teilnahme zeigt und gelöscht wird.
   // {CODE} = Kasten mit Schaltfläche; der Teilnahmecode erscheint erst auf Klick (nur wer Stunden möchte, ruft ihn ab). Der Code entsteht im Browser, wird NICHT in der Datendatei gespeichert
   // und lässt sich mit zusammenfuehren.html auf Echtheit prüfen (Prüfzeichen; ein ausgedachter Code fällt mit 31 zu 32 auf).
   CREDIT_TEXT: [
-    "Studierende der Medical School Berlin, die für ihre Teilnahme Versuchspersonenstunden erhalten möchten, senden bitte eine E-Mail mit dem folgenden Teilnahmecode und ihrem Namen an die unten angegebene Adresse. Die Versuchspersonenstunden werden Ihnen dann in SONA gutgeschrieben.",
+    "Studierende der Medical School Berlin, die für ihre Teilnahme Versuchspersonenstunden erhalten möchten, schreiben bitte eine E-Mail an die unten angegebene Adresse. Nur so lässt sich bestätigen, dass Sie die Studie bis zum Ende bearbeitet haben.",
+    "Die E-Mail muss zwei Angaben enthalten: den folgenden Teilnahmecode und Ihren fünfstelligen SONA-Code. Den SONA-Code finden Sie unter „Benutzerdaten“ in Ihrem SONA-Konto. Ohne ihn können die Versuchspersonenstunden nicht freigeschaltet werden.",
     "{CODE}",
     "Bitte notieren Sie sich den Teilnahmecode oder machen Sie ein Bildschirmfoto dieser Seite, bevor Sie sie schließen.",
-    "Der Teilnahmecode wird nicht zusammen mit Ihren Antworten gespeichert. Eine Verknüpfung Ihrer E-Mail-Adresse mit Ihren Studiendaten ist daher nicht möglich. Ihre Studiendaten bleiben somit anonym."
+    "Der Teilnahmecode wird nicht zusammen mit Ihren Antworten gespeichert. Ihre E-Mail lässt sich deshalb nicht Ihren Antworten zuordnen. Durch die E-Mail erfährt die Studienleitung allerdings, dass Sie teilgenommen haben. Ihre E-Mail wird gelöscht, sobald die Versuchspersonenstunden freigeschaltet sind."
   ],
 
   // Automatische Verbuchung der Versuchspersonenstunden in SONA (SONA-Infoblatt der MSB, Abschnitt 3.3.4, zweiter Weg).
