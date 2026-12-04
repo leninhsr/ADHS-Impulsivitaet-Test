@@ -1,6 +1,6 @@
 // Einstellungen der Studie. Alles, was sich ohne Programmierkenntnisse ändern lässt, steht hier.
 const CONFIG = {
-  APP_VERSION: "0.7.3",
+  APP_VERSION: "0.7.4",
 
   // DataPipe-Experiment-ID (pipe.jspsych.org, Speicherort Zenodo). Leer = Testmodus:
   // Daten werden nicht hochgeladen, sondern am Ende zum Download angeboten.
@@ -30,6 +30,7 @@ const CONFIG = {
   // Platzhalter im Text: {DAUER} = DURATION_TOTAL. Kontakt kommt aus CONTACT_*.
   // 22.11.2026 (Patrick): Satz zur Löschfrist entfernt (Frist unbekannt), Satz zu Versuchspersonenstunden ergänzt.
   // 27.11.2026 (Professor): Absatz zu IP-Adressen bei GitHub und Google ergänzt.
+  // 04.12.2026 (Patrick): Absatz zur E-Mail für Versuchspersonenstunden ergänzt.
   CONSENT_GREETING: "Liebe Teilnehmer*innen,",
   CONSENT_SECTIONS: [
     { title: "", paragraphs: [
@@ -49,7 +50,8 @@ const CONFIG = {
       "Im Rahmen der Studie werden soziodemografische Angaben sowie Informationen zur ADHS-Symptomatik und zu Ihrem Entscheidungsverhalten erhoben. Dabei können auch Angaben zu Ihrer Gesundheit erfasst werden.",
       "Die erhobenen Daten werden ausschließlich zu wissenschaftlichen Forschungszwecken im Rahmen dieser Bachelorarbeit verwendet. Die Datenerhebung und -auswertung erfolgen anonym. Eine Zuordnung der Daten zu Ihrer Person ist nicht möglich.",
       "Die Speicherung der Daten erfolgt in einem nicht öffentlichen Bereich der Forschungsdatenplattform Zenodo, die vom CERN betrieben wird. Die Übertragung dorthin erfolgt verschlüsselt über den Dienst DataPipe.",
-      "Die Studienseite wird über GitHub bereitgestellt, der Dienst DataPipe nutzt Server von Google. Diese Anbieter können aus technischen Gründen Ihre IP-Adresse für einen begrenzten Zeitraum speichern. Diese Adressen liegen der Versuchsleitung nicht vor und können zu keinem Zeitpunkt mit Ihren Antworten in Verbindung gebracht werden."
+      "Die Studienseite wird über GitHub bereitgestellt, der Dienst DataPipe nutzt Server von Google. Diese Anbieter können aus technischen Gründen Ihre IP-Adresse für einen begrenzten Zeitraum speichern. Diese Adressen liegen der Versuchsleitung nicht vor und können zu keinem Zeitpunkt mit Ihren Antworten in Verbindung gebracht werden.",
+      "Studierende der MSB, die Versuchspersonenstunden erhalten möchten, schreiben der Studienleitung am Ende eine E-Mail. Diese E-Mail kann nicht mit Ihren Antworten verknüpft werden und wird nach dem Freischalten der Stunden gelöscht."
     ] }
   ],
   CONSENT_CLOSING: [
