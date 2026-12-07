@@ -30,10 +30,10 @@ const CONFIG = {
   // Teilnahmeinformation (Seite 2, über den Einwilligungs-Häkchen). Text von Leni (22.11.2026), auf „Sie“ umgestellt.
   // Platzhalter im Text: {DAUER} = DURATION_TOTAL. Kontakt kommt aus CONTACT_*.
   // 22.11.2026 (Patrick): Satz zur Löschfrist entfernt (Frist unbekannt), Satz zu Versuchspersonenstunden ergänzt.
-  // 07.12.2026 (0.8.1, Patrick): Satz zur Datenverwendung fett, „E-Mail-Adresse“ → „E-Mail“.
+  // 07.12.2026 (0.8.1, Patrick): Satz zur Datenverwendung und Bearbeitungshinweis fett, Anrede und Dank kursiv, „E-Mail-Adresse“ → „E-Mail“.
   // 27.11.2026 (Professor): Absatz zu IP-Adressen bei GitHub und Google ergänzt.
   // 04.12.2026 (Patrick): Absatz zur E-Mail für Versuchspersonenstunden ergänzt.
-  CONSENT_GREETING: "Liebe Teilnehmer*innen,",
+  CONSENT_GREETING: "<em>Liebe Teilnehmer*innen,</em>",
   CONSENT_SECTIONS: [
     { title: "", paragraphs: [
       "vielen Dank für Ihr Interesse an der Teilnahme an dieser wissenschaftlichen Studie im Rahmen meiner Bachelorarbeit im Studiengang Psychologie an der Medical School Berlin."
@@ -43,7 +43,7 @@ const CONFIG = {
     ] },
     { title: "Ablauf und Dauer", paragraphs: [
       "Die Teilnahme erfolgt online und dauert {DAUER}. Im Rahmen der Untersuchung werden zunächst einige Angaben zu Ihrer Person erhoben. Anschließend bearbeiten Sie eine computergestützte Entscheidungsaufgabe, bei der Sie zwischen unterschiedlichen Entscheidungsalternativen wählen sollen, und im Anschluss bearbeiten Sie noch zwei Fragebögen.",
-      "Bitte bearbeiten Sie die Aufgaben möglichst aufmerksam und entsprechend Ihrer tatsächlichen Einschätzungen. Es gibt keine richtigen oder falschen Antworten."
+      "<strong>Bitte bearbeiten Sie die Aufgaben möglichst aufmerksam und entsprechend Ihrer tatsächlichen Einschätzungen. Es gibt keine richtigen oder falschen Antworten.</strong>"
     ] },
     { title: "Freiwilligkeit der Teilnahme", paragraphs: [
       "Die Teilnahme an der Studie ist freiwillig. Sie können die Untersuchung jederzeit und ohne Angabe von Gründen abbrechen. Daraus entstehen Ihnen keinerlei Nachteile. Durch die Teilnahme entstehen Ihnen keine Kosten und es wird keine Vergütung ausgezahlt. Studierende der Medical School Berlin können für ihre Teilnahme Versuchspersonenstunden erhalten."
@@ -58,7 +58,7 @@ const CONFIG = {
   ],
   CONSENT_CLOSING: [
     "Bei Fragen zur Studie oder zur Teilnahme können Sie sich jederzeit unter der angegebenen E-Mail melden.",
-    "Vielen Dank für Ihre Unterstützung!"
+    "<em>Vielen Dank für Ihre Unterstützung!</em>"
   ],
 
   // Reihenfolge der Studienteile:
