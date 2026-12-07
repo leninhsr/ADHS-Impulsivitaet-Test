@@ -65,6 +65,7 @@ button.option:active { border-color: #1d1d1b; background: #f0efec; }
 .example-steps li { margin: 2px 0; }
 .box.done { text-align: center; border-color: #1b6b3a; background: #eef6f0; }
 .box.code { text-align: center; }
+.box.saving { text-align: center; border-color: #8a4b00; background: #fff6e8; }
 .box.code b { font-size: 1.6em; letter-spacing: 0.12em; font-family: ui-monospace, Menlo, Consolas, monospace; }
 
 /* Testmodus: Platz für den roten Balken */

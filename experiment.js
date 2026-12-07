@@ -192,31 +192,36 @@
     let lastError = "";
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
+        // Höchstens 30 Sekunden pro Versuch warten, damit eine hängende Verbindung nicht ewig blockiert.
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
         const res = await fetch("https://pipe.jspsych.org/api/data/", {
           method: "POST",
+          signal: ctrl ? ctrl.signal : undefined,
           headers: { "Content-Type": "application/json", Accept: "*/*" },
           body: JSON.stringify({ experimentID: C.DATAPIPE_EXPERIMENT_ID, filename: filename, data: data })
         });
         const json = await res.json().catch(() => null);
+        if (timer) clearTimeout(timer);
         if (res.ok && json && !json.error) return { success: true, attempts: attempt };
         // Antwort auf einen früheren Versuch ging verloren, die Datei liegt aber schon dort.
         if (attempt > 1 && json && json.error === "FILE_EXISTS") return { success: true, attempts: attempt, note: "FILE_EXISTS" };
         lastError = "HTTP " + res.status + (json ? " " + (json.error || json.message || "") : "");
       } catch (e) {
-        lastError = String(e);
+        lastError = e && e.name === "AbortError" ? "Zeitüberschreitung (30 s)" : String(e);
       }
       if (attempt < 3) await sleep(1500 * attempt);
     }
     return { success: false, attempts: 3, error: lastError };
   }
-  function saveTrial(suffix, rowType, message) {
+  // Seit 0.7.5: Speichern läuft im Hintergrund, niemand wartet vor einer leeren Seite.
+  // Teil 1 wird gespeichert, während die Fragebögen schon laufen. Die Abschlussseite erscheint sofort
+  // und zeigt oben, wann die Daten gespeichert sind; bis dahin warnt der Browser beim Schließen.
+  const saves = {};
+  function saveTrial(suffix, rowType) {
     return {
       type: jsPsychCallFunction,
-      async: true,
-      func: function (done) {
-        jsPsych.getDisplayElement().innerHTML = message;
-        upload(FILE_PREFIX + participantId + suffix, csvData()).then(done);
-      },
+      func: function () { saves[rowType] = upload(FILE_PREFIX + participantId + suffix, csvData()); },
       data: { row_type: rowType }
     };
   }
@@ -657,8 +662,7 @@
   // ---------------------------------------------------------------- Reihenfolge und Zwischenspeicherung
   const parts = C.ORDER === "task_first" ? [taskNodes, questionnaireNodes] : [questionnaireNodes, taskNodes];
   parts[0].forEach((node) => timeline.push(node));
-  if (UPLOAD) timeline.push(saveTrial("_teil1.csv", "save_part1",
-    "<p>Ihre Antworten werden gespeichert. Bitte schließen Sie die Seite nicht.</p>"));
+  if (UPLOAD) timeline.push(saveTrial("_teil1.csv", "save_part1"));
   parts[1].forEach((node) => timeline.push(node));
 
   // ---------------------------------------------------------------- 6b Fragen zu ADHS (falls nicht am Anfang)
@@ -727,18 +731,38 @@
   });
 
   // ---------------------------------------------------------------- 8 Speichern und Ende
-  if (UPLOAD) timeline.push(saveTrial("_komplett.csv", "save_final",
-    "<p>Ihre Daten werden gespeichert. Bitte schließen Sie die Seite noch nicht.</p>"));
+  if (UPLOAD) timeline.push(saveTrial("_komplett.csv", "save_final"));
 
+  const closeHint = SONA_BACK ? "Nach dem Klick auf die Schaltfläche können Sie dieses Browserfenster schließen." : "Sie können dieses Browserfenster nun schließen.";
   timeline.push({
     type: KEY, choices: "NO_KEYS",
-    on_start: function () { window.removeEventListener("beforeunload", warnOnLeave); },
+    on_start: function () { if (!UPLOAD) window.removeEventListener("beforeunload", warnOnLeave); },
+    on_load: function () {
+      if (!UPLOAD) return;
+      const box = document.getElementById("save-status");
+      (saves.save_final || Promise.resolve({ success: false, error: "kein Upload gestartet" })).then(function (r) {
+        if (r.success) {
+          window.removeEventListener("beforeunload", warnOnLeave);
+          box.className = "box done";
+          box.innerHTML = "<b>Ihre Daten wurden gespeichert.</b><br>" + closeHint;
+          return;
+        }
+        const url = URL.createObjectURL(new Blob([csvData()], { type: "text/csv" }));
+        box.className = "box";
+        box.innerHTML = '<p class="error">Die Daten konnten leider nicht automatisch gespeichert werden.</p>' +
+          "<p>Bitte laden Sie die Datei herunter und senden Sie sie an " + C.CONTACT_EMAIL + ". Die Datei enthält keinen Namen.</p>" +
+          '<p><a href="' + url + '" download="' + participantId + '_komplett.csv" id="download-link">Daten als Datei herunterladen</a></p>' +
+          '<p class="hint">Technischer Hinweis: ' + escapeHtml(r.error || "keine Antwort") + "</p>";
+      });
+    },
     stimulus: function () {
       // Aufklärungstext von Leni (19.11.2026); Studienziel seit 0.6.4 nur noch in der Teilnahmeinformation. Der grüne Kasten steht oben, damit er auf dem Screenshot ist.
       const debrief =
         '<div class="left"><h1>Vielen Dank für Ihre Teilnahme!</h1>' +
         "<p>Sie haben die Studie zu ADHS-Symptomatik und impulsiven Entscheidungen erfolgreich abgeschlossen.</p>" +
         '<div class="box done"><b>Teilnahme abgeschlossen</b><br>' + new Date().toLocaleDateString("de-DE") + "</div>" +
+        (UPLOAD ? '<div class="box saving" id="save-status"><b>Ihre Daten werden gespeichert …</b><br>Das kann bis zu einer Minute dauern. ' +
+          "Bitte lassen Sie diese Seite so lange geöffnet. Sie können währenddessen weiterlesen.</div>" : "") +
         "<p><b>Wichtiger Hinweis:</b> Die verwendeten Fragebögen dienen ausschließlich wissenschaftlichen Forschungszwecken " +
         "und stellen keine klinische Diagnostik dar. Aus den Ergebnissen können weder eine ADHS-Diagnose noch andere psychische Diagnosen abgeleitet werden.</p>";
       const credit = SONA_BACK
@@ -752,18 +776,9 @@
         "<h2>Kontakt</h2><p>Bei Fragen zur Studie können Sie sich gerne an die Studienleitung wenden:</p>" +
         "<p>" + C.CONTACT_NAME + "<br>" + C.CONTACT_ORG + "<br>E-Mail: " + C.CONTACT_EMAIL + "</p>" +
         "<p>Vielen Dank für Ihre Zeit und Unterstützung!</p>";
-      const saved = UPLOAD ? jsPsych.data.get().filter({ row_type: "save_final" }).values()[0] : null;
-      if (UPLOAD && saved && saved.value && saved.value.success) {
-        return debrief + done + "<p>Ihre Daten wurden gespeichert. " +
-          (SONA_BACK ? "Nach dem Klick auf die Schaltfläche können Sie dieses Browserfenster schließen." : "Sie können dieses Browserfenster nun schließen.") + "</p></div>";
-      }
+      if (UPLOAD) return debrief + done + "</div>";
       const url = URL.createObjectURL(new Blob([csvData()], { type: "text/csv" }));
       const link = '<p><a href="' + url + '" download="' + participantId + '_komplett.csv" id="download-link">Daten als Datei herunterladen</a></p>';
-      if (UPLOAD) {
-        return debrief + done + '<p class="error">Die Daten konnten leider nicht automatisch gespeichert werden.</p>' +
-          "<p>Bitte laden Sie die Datei herunter und senden Sie sie an " + C.CONTACT_EMAIL + ". Die Datei enthält keinen Namen.</p>" + link +
-          '<p class="hint">Technischer Hinweis: ' + escapeHtml((saved && saved.value && saved.value.error) || "keine Antwort") + "</p></div>";
-      }
       return debrief + done + "<p><b>Testmodus:</b> Es wurde nichts hochgeladen.</p>" + link + "</div>";
     }
   });
