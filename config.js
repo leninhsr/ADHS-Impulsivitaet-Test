@@ -1,6 +1,6 @@
 // Einstellungen der Studie. Alles, was sich ohne Programmierkenntnisse ändern lässt, steht hier.
 const CONFIG = {
-  APP_VERSION: "0.7.5",
+  APP_VERSION: "0.8.0",
 
   // DataPipe-Experiment-ID (pipe.jspsych.org, Speicherort Zenodo). Leer = Testmodus:
   // Daten werden nicht hochgeladen, sondern am Ende zum Download angeboten.
@@ -24,7 +24,8 @@ const CONFIG = {
 
   // Erst auf true setzen, wenn der Einwilligungstext final und von der Hochschule freigegeben ist.
   // Solange false, gibt es keinen Echtbetrieb (nur Testmodus oder Probelauf mit ?probelauf=1).
-  CONSENT_TEXT_FINAL: false,
+  // 07.12.2026: Echtbetrieb von Patrick ausdrücklich freigegeben. Seitdem lädt JEDER Aufruf hoch (auch mit ?probelauf=1 oder ?speed=…).
+  CONSENT_TEXT_FINAL: true,
 
   // Teilnahmeinformation (Seite 2, über den Einwilligungs-Häkchen). Text von Leni (22.11.2026), auf „Sie“ umgestellt.
   // Platzhalter im Text: {DAUER} = DURATION_TOTAL. Kontakt kommt aus CONTACT_*.
